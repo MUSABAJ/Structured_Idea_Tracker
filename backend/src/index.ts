@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import {config} from './config/environments'
-import { connectDB } from './config/mongoose';
+import {config} from './config/environments.js'
+import { connectDB } from './config/mongoose.js';
 
 
 connectDB();
