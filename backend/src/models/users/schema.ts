@@ -1,8 +1,9 @@
-import {Schema, InferSchemaType } from "mongoose";
+import bcrypt from 'bcrypt';
+import {Schema } from "mongoose";
+import { USER_ROLE , IUser, userMethods, UserModel} from "../types.js";
 
-export enum USER_ROLE{'user', 'admin'}
 
-export const userSchema = new Schema({
+export const userSchema = new Schema<IUser, UserModel, userMethods>({
     username:{type: String, required: true, trim:true , unique:true },
     email:{type: String, required: true, trim:true , unique:true },
     password:{type: String, required: true},
@@ -11,3 +12,9 @@ export const userSchema = new Schema({
     {timestamps: true}
 )
 
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+  const salt = await bcrypt.genSalt(12);
+  this.password = await bcrypt.hash(this.password, salt);
+  
+});

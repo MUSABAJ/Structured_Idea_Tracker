@@ -8,5 +8,7 @@ export type AsyncHandler = (
 
 export const asyncHandler = (handler:AsyncHandler) =>
      (req: Request, res:Response, next:NextFunction) => {
-        Promise.resolve(handler(req, res, next).catch(next))
+        Promise.resolve(handler(req, res, next)).catch(next)
      }
+
+    //  Why: See syntax error; corrected above prevents swallowed rejections.

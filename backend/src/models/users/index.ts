@@ -1,8 +1,5 @@
-import {userMethods,} from '../types.js'
+import mongoose from 'mongoose';
+import { IUser, UserModel } from '../types.js';
 import { userSchema } from "./schema.js";
-import mongoose, {InferSchemaType} from 'mongoose';
 
-
-
-export type User = InferSchemaType<typeof userSchema> & userMethods
-export const User =  mongoose.model('User', userSchema)
+export const User = mongoose.model<IUser, UserModel>('User', userSchema);

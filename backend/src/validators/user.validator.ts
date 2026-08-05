@@ -5,8 +5,8 @@ import { User } from '../models/users/index.js';
 const validateRegister = [
     body('username')
     .trim().notEmpty().withMessage("username is required")
-    .custom(async (value) => {
-        const user = await User.findOne({username:value});
+    .custom(async (value:string) => {
+        const user = await User.findOne({username:value.toLocaleLowerCase()});
         if (user){
             throw new APIError('Username already Exist', (400))
         }
@@ -15,11 +15,11 @@ const validateRegister = [
     body('email')
     .notEmpty().withMessage('Email is required')
     .isEmail().withMessage('please provide a valid email')
-    .custom(async (value) => {
-        const email = await User.findOne({username:value})
-        if (email){
-            throw new APIError('The email is already registerd')
-        }
+    .custom(async (value:string) => {
+        const found = await User.findOne({email:value.toLocaleLowerCase()})
+        if (found) throw new APIError('The email is already registerd', 400);
+        return true;
+        
     }),
     body('password')
         .notEmpty().withMessage('Password is required')
@@ -45,7 +45,7 @@ const validateLogin = [
         .notEmpty().withMessage(" description can't be empty")
  ];
 
- module.exports = {
+ export  {
     validateRegister,
     validateId,
     validateIdea,
