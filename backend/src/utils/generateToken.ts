@@ -3,9 +3,26 @@ import { Types } from 'mongoose';
 import {config} from '../config/environments.js'
 import { Response } from 'express';
 
-export const generateToken = ( id:Types.ObjectId, username:string, email:string) =>{
-    const token:string = jwt.sign({
+export const generateAccessToken = ( res:Response, id:Types.ObjectId, username:string, email:string) =>{
+    const accessToken:string = jwt.sign({
         id, username, email}, config.jwt.secret, {expiresIn: "1d"} )
     
-        return ({token: token})
-    }
+        res.cookie('accessToken', accessToken,{
+            httpOnly:true,
+            secure:false,
+            sameSite: 'strict',
+            maxAge: 1 * 24 * 60 * 60 * 1000,
+        })
+    };
+
+export const generateRefreshToken = ( res:Response, id:Types.ObjectId, username:string, email:string) =>{
+    const refreshToken:string = jwt.sign({
+        id, username, email}, config.jwt.secret, {expiresIn: "1d"} )
+    
+    res.cookie('refreshToken', refreshToken, {
+            httpOnly:true,
+            secure:false,
+            sameSite: 'strict',
+            maxAge: 1 * 24 * 60 * 60 * 1000,
+        })
+    };

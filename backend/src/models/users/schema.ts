@@ -11,6 +11,12 @@ export const userSchema = new Schema<IUser, UserModel, userMethods>({
 },
     {timestamps: true}
 )
+userSchema.methods.comparePassword = async function (password:string) {
+      if (!this.password) return false;
+    return await bcrypt.compare(password, this.password)
+    
+}
+
 
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;

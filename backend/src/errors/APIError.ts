@@ -1,7 +1,6 @@
 import APPError from "./APPError.js";
 
 export class APIError extends APPError{
-
     public statusCode:number;
     isOperational:boolean;
 
