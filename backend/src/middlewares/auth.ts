@@ -5,7 +5,7 @@ import { config } from '../config/environments.js';
 import { Response, Request, NextFunction } from 'express';
 import type { UserDocument } from '../models/types.js';
 import { generateAccessToken } from '../utils/generateToken.js';
-import passport from 'passport';
+import passport from '../config/passport/index.js';
 
 type AuthRequest = Omit<Request, 'user'> & { user?: UserDocument | null };
 
@@ -51,12 +51,14 @@ export const authenticateJwt = (req:Request, res: Response, next: NextFunction) 
         if (err) return next(err);
         if (!user) {
             return res.status(401).json({ 
-        error: 'Authentication required. Please provide a valid token.',
-        details: info?.message || 'Invalid token'
-      });
-      req.user = user;
-    next();
+                error: 'Authentication required. Please provide a valid token.',
+                details: info?.message || 'Invalid token'
+      }
+    );
         }
+        
+    req.user = user;
+    next();
     })(req, res, next)
 }
 

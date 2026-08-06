@@ -6,7 +6,7 @@ import testRoute from './routes/test.js';
 import ideaRoutes from './routes/idea.js'
 import authRoutes from './routes/auth.js'
 import cookieParser from 'cookie-parser';
-import './config/passport';
+import './config/passport/index.js';
 import passport from 'passport';
 
 
